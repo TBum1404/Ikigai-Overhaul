@@ -19,8 +19,9 @@
 const { DesignCanvas, DCSection, DCArtboard } = window;
 function App(){
   const W=1280,H=820;
+  const MW=390, MH=1800;
   const pages = [
-    {id:'home',label:'Startseite · Hero + Sumi',src:'index.html'},
+    {id:'home',label:'Startseite',src:'index.html'},
     {id:'speisekarte',label:'Speisekarte',src:'speisekarte.html'},
     {id:'bestellen',label:'Bestellen · Warenkorb + Checkout',src:'bestellen.html'},
     {id:'reservieren',label:'Reservieren',src:'reservieren.html'},
@@ -30,10 +31,17 @@ function App(){
   ];
   return (
     <DesignCanvas title="IKIGAI · Heinsberg" subtitle="Holz-Izakaya · Warmes Eichen-Interieur, Washi-Papier, Urushi-Rot">
-      <DCSection id="main" title="Seiten">
+      <DCSection id="desktop" title="Desktop · 1280px">
         {pages.map(p => (
-          <DCArtboard key={p.id} id={p.id} label={p.label} width={W} height={H}>
-            <iframe src={p.src} title={p.label} />
+          <DCArtboard key={'d-'+p.id} id={'d-'+p.id} label={p.label} width={W} height={H}>
+            <iframe src={p.src} title={p.label} scrolling="yes" style={{width:'100%',height:'100%',border:'none'}} />
+          </DCArtboard>
+        ))}
+      </DCSection>
+      <DCSection id="mobile" title="Mobile · 390px · iPhone-size">
+        {pages.map(p => (
+          <DCArtboard key={'m-'+p.id} id={'m-'+p.id} label={p.label} width={MW} height={MH}>
+            <iframe src={p.src} title={p.label + ' mobile'} scrolling="yes" style={{width:'100%',height:'100%',border:'none'}} />
           </DCArtboard>
         ))}
       </DCSection>

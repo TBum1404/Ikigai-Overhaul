@@ -17,6 +17,7 @@
   display: grid; grid-template-columns: 1.2fr 1fr; gap: 50px;
   max-width: 1100px; margin: 0 auto; padding: 0 36px;
 }
+.res-grid > * { min-width: 0; }
 @media(max-width:900px) { .res-grid { grid-template-columns: 1fr; padding: 0 22px; } }
 
 .res-card { background: var(--cream); padding: 50px 48px; border: 1px solid var(--line); }
@@ -112,24 +113,31 @@
 
 @media (max-width: 900px) {
   .res-shell { padding: 90px 0 110px; }
-  .res-hero { padding: 18px 22px 36px; }
-  .res-grid { gap: 24px; padding: 0 18px; }
+  .res-hero { padding: 18px 24px 36px; }
+  .res-grid { gap: 24px; padding: 0 20px; }
   .res-card { padding: 32px 22px; }
   .res-step { margin-bottom: 28px; }
   .res-step h3 { font-size: 20px; }
   .summary-side { position: static; }
   .summary-card { padding: 30px 24px; }
   .summary-card h3 { font-size: 24px; }
-  .sum-row { grid-template-columns: 70px 1fr; gap: 10px; }
+  .sum-row { grid-template-columns: 80px 1fr; gap: 12px; }
   .sum-row .v { font-size: 15px; }
-  .party-row button { width: 50px; height: 50px; }
-  .date-strip button { flex: 0 0 64px; padding: 12px 6px; }
+  .party-row button { width: 48px; height: 48px; font-size: 16px; }
+  .party-row .more { width: 100%; padding: 14px; height: auto; }
+  .date-strip { padding-right: 12px; margin-right: -22px; padding-left: 0; }
+  .date-strip::after { content: ''; flex: 0 0 22px; }
+  .date-strip button { flex: 0 0 60px; padding: 12px 4px; }
   .date-strip button .d { font-size: 20px; }
   .time-sec { grid-template-columns: repeat(3, 1fr); gap: 6px; }
-  .time-sec button { padding: 14px 0; }
+  .time-sec button { padding: 14px 0; min-height: 48px; }
 }
 @media (max-width: 480px) {
   .res-hero h1 { font-size: clamp(42px, 13vw, 70px); }
+  .res-grid { padding: 0 16px; }
+  .res-hero { padding: 18px 20px 32px; }
+  .res-card { padding: 28px 18px; }
+  .date-strip { margin-right: -18px; }
 }
 </style>
 </head>
