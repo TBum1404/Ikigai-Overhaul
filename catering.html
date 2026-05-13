@@ -102,6 +102,24 @@
 .cat-submit:hover { background: var(--accent); }
 .cat-success { text-align: center; padding: 40px 0; }
 .success-mark { width: 70px; height: 70px; border-radius: 50%; background: var(--accent); color: var(--cream); display: flex; align-items: center; justify-content: center; margin: 0 auto 24px; font-size: 30px; }
+
+@media (max-width: 900px) {
+  .cat-hero { padding: 100px 0 50px; }
+  .cat-hero .container { padding: 0 22px; }
+  .cat-request-inner { padding: 0 18px; }
+  .cat-paper { padding: 28px 22px; }
+  .formats-grid { grid-template-columns: 1fr; }
+  .format-card { padding: 36px 24px; }
+  .format-card h3 { font-size: 26px; }
+  .cat-options { grid-template-columns: 1fr 1fr; gap: 6px; }
+  .cat-options label { padding: 14px 10px; font-size: 13px; }
+  .cat-step { margin-bottom: 28px; }
+  .cat-step h3 { font-size: 20px; }
+}
+@media (max-width: 480px) {
+  .cat-hero h1 { font-size: clamp(42px, 13vw, 70px); }
+  .cat-request h2 { font-size: clamp(34px, 9vw, 50px); }
+}
 </style>
 </head>
 <body>

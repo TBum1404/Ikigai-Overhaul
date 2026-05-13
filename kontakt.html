@@ -67,6 +67,23 @@
   transition: all .25s var(--ease); margin-top: 14px;
 }
 .k-form-card .btn-submit:hover { background: var(--cream); color: var(--ink); }
+
+@media (max-width: 900px) {
+  .k-shell { padding: 90px 0 60px; }
+  .k-hero { padding: 18px 22px 40px; }
+  .k-grid { gap: 24px; padding: 0 18px; }
+  .k-info { padding: 32px 24px; }
+  .k-info h2 { font-size: 26px; }
+  .k-block { padding: 18px 0; }
+  .k-block .val { font-size: 16px; }
+  .k-map { padding: 10px; }
+  .k-map-label { left: 14px; right: 14px; bottom: 14px; padding: 14px 16px; }
+  .k-form { padding: 0 18px; margin-top: 50px; }
+  .k-form-card { padding: 32px 24px; }
+}
+@media (max-width: 480px) {
+  .k-hero h1 { font-size: clamp(42px, 13vw, 70px); }
+}
 </style>
 </head>
 <body>

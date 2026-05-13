@@ -200,6 +200,81 @@
   display: flex; align-items: center; justify-content: center;
   margin: 0 auto 24px; font-size: 30px;
 }
+
+/* ——— Mobile-only sticky bottom bar ——— */
+.mobile-cart-bar {
+  display: none;
+  position: fixed; left: 0; right: 0; bottom: 0; z-index: 50;
+  background: var(--ink); color: var(--cream);
+  padding: 14px 18px;
+  align-items: center; justify-content: space-between; gap: 14px;
+  border-top: 2px solid var(--accent);
+}
+.mobile-cart-bar .mc-left { display: flex; align-items: center; gap: 12px; min-width: 0; }
+.mobile-cart-bar .mc-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--accent); flex-shrink: 0; }
+.mobile-cart-bar .mc-count { font-family: 'JetBrains Mono', monospace; font-size: 10px; letter-spacing: 0.18em; color: color-mix(in oklab, var(--cream) 55%, transparent); }
+.mobile-cart-bar .mc-total { font-family: 'Fraunces', serif; font-size: 20px; }
+.mobile-cart-bar .mc-cta {
+  background: var(--accent); color: var(--cream); border: none;
+  padding: 14px 18px; font-family: 'JetBrains Mono', monospace; font-size: 11px;
+  letter-spacing: 0.16em; text-transform: uppercase; cursor: pointer;
+  flex-shrink: 0;
+}
+.mobile-cart-bar:disabled, .mobile-cart-bar.empty .mc-cta { opacity: .35; pointer-events: none; }
+
+/* ——— Mobile cart sheet ——— */
+.mobile-cart-sheet { display: none; position: fixed; inset: 0; z-index: 90; opacity: 0; pointer-events: none; transition: opacity .3s var(--ease); }
+.mobile-cart-sheet.on { opacity: 1; pointer-events: auto; }
+.mobile-cart-sheet .mcs-overlay { position: absolute; inset: 0; background: rgba(26,22,20,.5); backdrop-filter: blur(4px); }
+.mobile-cart-sheet .mcs-panel {
+  position: absolute; left: 0; right: 0; bottom: 0; max-height: 88vh;
+  background: var(--cream); padding: 18px 22px 22px; overflow-y: auto;
+  transform: translateY(100%); transition: transform .35s var(--ease);
+  display: flex; flex-direction: column;
+}
+.mobile-cart-sheet.on .mcs-panel { transform: translateY(0); }
+.mobile-cart-sheet .mcs-grip { width: 40px; height: 4px; background: var(--line); border-radius: 2px; margin: 0 auto 18px; }
+.mobile-cart-sheet .mcs-head { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 18px; padding-bottom: 16px; border-bottom: 1px solid var(--line); }
+.mobile-cart-sheet .mcs-head h3 { font-family: 'Fraunces', serif; font-weight: 400; font-size: 24px; display: flex; align-items: center; gap: 10px; }
+.mobile-cart-sheet .mcs-head h3 .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--accent); }
+.mobile-cart-sheet .mcs-close { background: transparent; border: 1px solid var(--line); width: 40px; height: 40px; font-size: 20px; cursor: pointer; line-height: 1; }
+
+@media (max-width: 900px) {
+  .order-shell { padding-bottom: 90px; } /* leave room for sticky bar */
+  .order-grid { grid-template-columns: 1fr; gap: 30px; padding: 0 18px; }
+  .order-menu { padding: 26px 22px; }
+  .order-menu h2 { font-size: 26px; }
+  .order-head { padding: 20px 22px 36px; }
+  .order-filter { gap: 0; overflow-x: auto; flex-wrap: nowrap; padding-bottom: 8px; }
+  .order-filter button { white-space: nowrap; padding: 10px 0; margin-right: 18px; font-size: 14px; }
+  .order-filter button.active::after { right: 18px; }
+  .order-row { grid-template-columns: 1fr auto; gap: 12px; padding: 14px 0; }
+  .order-row .n { display: none; }
+  .order-row .name { font-size: 15px; }
+  .order-row > div:nth-child(3) { display: none; } /* hide inline price; show in button */
+  .order-row .p { display: none; }
+  .order-row button {
+    width: auto; height: 44px; padding: 0 14px;
+    font-family: 'JetBrains Mono', monospace; font-size: 11px;
+    letter-spacing: 0.1em; line-height: 1;
+    grid-column: 2;
+  }
+  .order-row button::before { content: '+ '; }
+  /* Hide desktop sidebar summary; replaced by sticky bar + sheet */
+  .summary-mount { display: none; }
+  .mobile-cart-bar { display: flex; }
+  .mobile-cart-sheet { display: block; }
+
+  /* Checkout overlay smaller */
+  .checkout-inner { padding: 32px 22px; margin: 14px auto; }
+  .checkout-inner h2 { font-size: 28px; }
+  .time-grid { grid-template-columns: repeat(3, 1fr); }
+  .pay-grid { grid-template-columns: 1fr; gap: 8px; }
+}
+
+@media (max-width: 480px) {
+  .order-head h1 { font-size: clamp(44px, 13vw, 72px); }
+}
 </style>
 </head>
 <body>
@@ -244,6 +319,37 @@
     </div>
   </div>
 </main>
+
+<!-- Mobile sticky bottom bar -->
+<div class="mobile-cart-bar empty" id="m-bar" onclick="openMobileCart()">
+  <div class="mc-left">
+    <span class="mc-dot"></span>
+    <div>
+      <div class="mc-count" id="m-count">0 ARTIKEL</div>
+      <div class="mc-total" id="m-total">0,00 €</div>
+    </div>
+  </div>
+  <button class="mc-cta">Korb ansehen →</button>
+</div>
+
+<!-- Mobile cart sheet -->
+<div class="mobile-cart-sheet" id="m-sheet">
+  <div class="mcs-overlay" onclick="closeMobileCart()"></div>
+  <div class="mcs-panel">
+    <div class="mcs-grip"></div>
+    <div class="mcs-head">
+      <h3><span class="dot"></span> Dein Korb</h3>
+      <button class="mcs-close" onclick="closeMobileCart()">×</button>
+    </div>
+    <div id="m-items"></div>
+    <div id="m-totals" style="display:none; padding-top: 18px; margin-top: 6px; border-top: 1px solid var(--line);">
+      <div style="display:flex; justify-content:space-between; padding: 4px 0; font-size: 13px; color: var(--ink-soft);"><span>Zwischensumme</span><span id="m-subtotal">0,00 €</span></div>
+      <div style="display:flex; justify-content:space-between; padding: 4px 0; font-size: 13px; color: var(--ink-soft);"><span>MwSt 7%</span><span id="m-vat">0,00 €</span></div>
+      <div style="display:flex; justify-content:space-between; padding: 12px 0 0; margin-top: 8px; border-top: 1px solid var(--line); font-family: 'Fraunces', serif; font-size: 22px;"><span>Summe</span><span id="m-grand">0,00 €</span></div>
+    </div>
+    <button class="summary-cta" id="m-checkout" disabled style="margin-top: 20px;" onclick="closeMobileCart(); openCheckout();">Zur Bestellung →</button>
+  </div>
+</div>
 
 <div class="checkout" id="checkout">
   <div class="checkout-inner">
@@ -325,14 +431,28 @@ function renderSummary() {
   const btn = document.getElementById('checkout-btn');
   const count = document.getElementById('count');
 
+  // Mobile elements
+  const mItems = document.getElementById('m-items');
+  const mTotals = document.getElementById('m-totals');
+  const mBar = document.getElementById('m-bar');
+  const mCount = document.getElementById('m-count');
+  const mTotal = document.getElementById('m-total');
+  const mCheckout = document.getElementById('m-checkout');
+
   if (items.length === 0) {
     it.innerHTML = '<div class="summary-empty">Noch leer</div>';
     totals.style.display = 'none';
     btn.disabled = true;
     count.textContent = '0 ARTIKEL';
+    mItems.innerHTML = '<div class="summary-empty">Noch leer</div>';
+    mTotals.style.display = 'none';
+    mBar.classList.add('empty');
+    mCount.textContent = '0 ARTIKEL';
+    mTotal.textContent = '0,00 €';
+    mCheckout.disabled = true;
     return;
   }
-  it.innerHTML = items.map(item => `
+  const html = items.map(item => `
     <div class="summary-item">
       <div>
         <div class="si-name">${item.name}</div>
@@ -346,16 +466,36 @@ function renderSummary() {
       <div class="si-p">${fmt(parseFloat(item.price)*item.qty)}</div>
     </div>
   `).join('');
+  it.innerHTML = html;
+  mItems.innerHTML = html;
 
   const sub = cart.total();
   const vat = sub * 0.07 / 1.07;
   document.getElementById('subtotal').textContent = fmt(sub - vat);
   document.getElementById('vat').textContent = fmt(vat);
   document.getElementById('grand').textContent = fmt(sub);
+  document.getElementById('m-subtotal').textContent = fmt(sub - vat);
+  document.getElementById('m-vat').textContent = fmt(vat);
+  document.getElementById('m-grand').textContent = fmt(sub);
   totals.style.display = 'block';
+  mTotals.style.display = 'block';
   btn.disabled = false;
+  mCheckout.disabled = false;
+  mBar.classList.remove('empty');
   const q = cart.count();
   count.textContent = q + ' ARTIKEL';
+  mCount.textContent = q + (q===1?' ARTIKEL':' ARTIKEL');
+  mTotal.textContent = fmt(sub);
+}
+
+function openMobileCart() {
+  if (cart.count() === 0) return;
+  document.getElementById('m-sheet').classList.add('on');
+  document.body.style.overflow = 'hidden';
+}
+function closeMobileCart() {
+  document.getElementById('m-sheet').classList.remove('on');
+  document.body.style.overflow = '';
 }
 
 function renderTimes() {

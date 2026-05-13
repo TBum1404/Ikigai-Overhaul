@@ -109,6 +109,28 @@
 .success-panel { display: none; }
 .success-panel.on { display: block; text-align: center; padding: 60px 22px; }
 .success-mark { width: 70px; height: 70px; border-radius: 50%; background: var(--accent); color: var(--cream); display: flex; align-items: center; justify-content: center; margin: 0 auto 24px; font-size: 30px; }
+
+@media (max-width: 900px) {
+  .res-shell { padding: 90px 0 110px; }
+  .res-hero { padding: 18px 22px 36px; }
+  .res-grid { gap: 24px; padding: 0 18px; }
+  .res-card { padding: 32px 22px; }
+  .res-step { margin-bottom: 28px; }
+  .res-step h3 { font-size: 20px; }
+  .summary-side { position: static; }
+  .summary-card { padding: 30px 24px; }
+  .summary-card h3 { font-size: 24px; }
+  .sum-row { grid-template-columns: 70px 1fr; gap: 10px; }
+  .sum-row .v { font-size: 15px; }
+  .party-row button { width: 50px; height: 50px; }
+  .date-strip button { flex: 0 0 64px; padding: 12px 6px; }
+  .date-strip button .d { font-size: 20px; }
+  .time-sec { grid-template-columns: repeat(3, 1fr); gap: 6px; }
+  .time-sec button { padding: 14px 0; }
+}
+@media (max-width: 480px) {
+  .res-hero h1 { font-size: clamp(42px, 13vw, 70px); }
+}
 </style>
 </head>
 <body>

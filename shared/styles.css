@@ -52,7 +52,7 @@ body {
 .nav {
   position: fixed; top: 0; left: 0; right: 0; z-index: 60;
   display: flex; align-items: center; justify-content: space-between;
-  padding: 18px 36px;
+  padding: 16px 28px;
   background: color-mix(in oklab, var(--paper) 92%, transparent);
   backdrop-filter: blur(18px) saturate(1.1);
   -webkit-backdrop-filter: blur(18px) saturate(1.1);
@@ -72,7 +72,69 @@ body {
 }
 .nav-links a:hover, .nav-links a.active { color: var(--ink); }
 .nav-links a:hover::after, .nav-links a.active::after { right: 0; }
-.nav-right { display: flex; gap: 14px; align-items: center; }
+.nav-right { display: flex; gap: 12px; align-items: center; }
+
+.nav-burger {
+  display: none; width: 44px; height: 44px;
+  background: transparent; border: 1px solid var(--line);
+  cursor: pointer; padding: 0;
+  flex-direction: column; align-items: center; justify-content: center; gap: 5px;
+}
+.nav-burger span { display: block; width: 18px; height: 1.5px; background: var(--ink); transition: all .25s var(--ease); }
+
+/* Drawer */
+.nav-drawer { position: fixed; inset: 0; z-index: 80; pointer-events: none; opacity: 0; transition: opacity .3s var(--ease); }
+.nav-drawer.on { opacity: 1; pointer-events: auto; }
+.nav-drawer-overlay { position: absolute; inset: 0; background: rgba(26,22,20,.4); backdrop-filter: blur(4px); }
+.nav-drawer-panel {
+  position: absolute; top: 0; right: 0; bottom: 0; width: min(420px, 92vw);
+  background: var(--cream); display: flex; flex-direction: column;
+  transform: translateX(100%); transition: transform .35s var(--ease);
+  overflow-y: auto;
+}
+.nav-drawer.on .nav-drawer-panel { transform: translateX(0); }
+.nav-drawer-head {
+  display: flex; justify-content: space-between; align-items: center;
+  padding: 20px 28px; border-bottom: 1px solid var(--line);
+}
+.nav-drawer-close {
+  width: 44px; height: 44px; background: transparent; border: 1px solid var(--line);
+  font-size: 22px; line-height: 1; cursor: pointer; color: var(--ink);
+}
+.nav-drawer-links { display: flex; flex-direction: column; padding: 8px 0; flex: 1; }
+.nav-drawer-links a {
+  display: flex; align-items: baseline; gap: 22px;
+  padding: 22px 28px; text-decoration: none; color: var(--ink);
+  font-family: 'Fraunces', serif; font-size: 28px; font-weight: 400;
+  letter-spacing: -0.015em;
+  border-bottom: 1px solid var(--line-soft);
+  transition: background .2s var(--ease);
+}
+.nav-drawer-links a:hover, .nav-drawer-links a:active { background: var(--paper); }
+.nav-drawer-links a.active { color: var(--accent); }
+.nav-drawer-links a .n {
+  font-family: 'JetBrains Mono', monospace; font-size: 11px;
+  letter-spacing: 0.18em; color: var(--muted); flex-shrink: 0;
+}
+.nav-drawer-foot {
+  display: flex; gap: 12px; padding: 20px 28px;
+  border-top: 1px solid var(--line); align-items: center;
+}
+.nav-drawer-meta {
+  padding: 22px 28px; background: var(--paper);
+  font-family: 'JetBrains Mono', monospace; font-size: 12px;
+  letter-spacing: 0.04em; color: var(--ink-soft); line-height: 1.7;
+}
+.nav-drawer-meta b { font-family: 'Fraunces', serif; font-size: 15px; letter-spacing: 0; color: var(--ink); font-weight: 400; }
+.nav-drawer-meta a { color: var(--ink); text-decoration: none; border-bottom: 1px solid var(--accent); }
+
+@media (max-width: 900px) {
+  .nav { padding: 14px 20px; }
+  .nav-links { display: none; }
+  .nav .lang-toggle { display: none; }
+  .nav-cta { display: none; }
+  .nav-burger { display: flex; }
+}
 .lang-toggle {
   display: flex; gap: 0; border: 1px solid var(--line); border-radius: 0;
   font-family: 'JetBrains Mono', monospace; font-size: 10px;
@@ -86,11 +148,12 @@ body {
 
 .btn {
   background: var(--ink); color: var(--cream); border: none;
-  padding: 12px 22px; font-family: 'Inter Tight', sans-serif;
+  padding: 14px 24px; font-family: 'Inter Tight', sans-serif;
   font-size: 12px; letter-spacing: 0.12em; text-transform: uppercase;
   cursor: pointer; border-radius: 0;
   text-decoration: none; display: inline-flex; align-items: center; gap: 10px;
   transition: all .25s var(--ease);
+  min-height: 44px;
 }
 .btn:hover { background: var(--accent); }
 .btn-ghost {
@@ -131,9 +194,10 @@ section { padding: 120px 0; }
 .field input, .field select, .field textarea {
   width: 100%; background: transparent; border: none;
   border-bottom: 1px solid var(--line);
-  padding: 10px 0; font-size: 16px; color: var(--ink);
+  padding: 12px 0; font-size: 16px; color: var(--ink);
   font-family: inherit; outline: none;
   transition: border-color .25s var(--ease);
+  min-height: 44px;
 }
 .field input:focus, .field select:focus, .field textarea:focus {
   border-bottom-color: var(--accent);
@@ -238,3 +302,21 @@ footer a:hover { color: var(--accent); }
 /* ——— Hairlines used to create rhythm ——— */
 .hairline { height: 1px; background: var(--line); border: none; margin: 0; }
 .hairline-dark { height: 1px; background: rgba(250,246,236,.15); border: none; }
+
+/* ——— Mobile niceties ——— */
+@media (max-width: 680px) {
+  body { font-size: 15px; }
+  .page-hero { padding: 110px 22px 60px; }
+  .page-hero h1 { font-size: clamp(44px, 12vw, 72px); }
+  .page-hero .kicker { font-size: 10px; margin-bottom: 18px; }
+  .section-label { font-size: 10px; margin-bottom: 24px; }
+  section { padding: 60px 0; }
+  .btn { padding: 14px 22px; font-size: 12px; }
+  /* prevent iOS auto-zoom on focus by ensuring 16px inputs */
+  input, select, textarea { font-size: 16px !important; }
+}
+
+/* Ensure mobile devices render tap targets large enough */
+@media (max-width: 900px) {
+  button, .btn, a.btn { min-height: 44px; }
+}
