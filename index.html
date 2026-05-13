@@ -1,0 +1,486 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8"/>
+<title>IKIGAI · Asiatische Küche Heinsberg</title>
+<meta name="viewport" content="width=device-width,initial-scale=1"/>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300;9..144,400;9..144,500&family=Inter+Tight:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet"/>
+<link rel="stylesheet" href="shared/styles.css"/>
+<style>
+/* ——— Hero ——— */
+.hero {
+  position: relative; min-height: calc(100vh - 70px);
+  display: flex; align-items: center;
+  padding: 60px 0;
+  background: var(--paper);
+  overflow: hidden;
+}
+.hero-grid {
+  display: grid; grid-template-columns: 1.3fr 1fr; gap: 80px;
+  align-items: center;
+}
+@media (max-width: 960px) { .hero-grid { grid-template-columns: 1fr; gap: 50px; } }
+
+.hero-kicker {
+  display: inline-flex; align-items: center; gap: 14px;
+  font-family: 'JetBrains Mono', monospace; font-size: 11px;
+  letter-spacing: 0.22em; text-transform: uppercase;
+  color: var(--ink-soft); margin-bottom: 40px;
+}
+.hero-kicker::before {
+  content: ''; width: 28px; height: 1px; background: var(--accent);
+}
+.hero h1 {
+  font-family: 'Fraunces', serif; font-weight: 300;
+  font-size: clamp(60px, 9.5vw, 148px);
+  line-height: .92; letter-spacing: -0.03em;
+  margin-bottom: 36px;
+  font-variation-settings: 'opsz' 144, 'wght' 300, 'SOFT' 30;
+}
+.hero h1 em {
+  font-style: italic; color: var(--ink);
+  font-variation-settings: 'opsz' 144, 'wght' 300, 'SOFT' 100;
+}
+
+.hero .lede {
+  font-family: 'Fraunces', serif; font-weight: 300;
+  font-size: clamp(19px, 1.7vw, 23px); line-height: 1.55;
+  max-width: 520px; color: var(--ink-soft);
+  margin-bottom: 48px;
+}
+
+.hero-ctas { display: flex; gap: 12px; flex-wrap: wrap; margin-bottom: 60px; }
+
+.hero-meta {
+  display: grid; grid-template-columns: repeat(3, 1fr); gap: 30px;
+  padding-top: 30px; border-top: 1px solid var(--line);
+  max-width: 600px;
+}
+.hero-meta .item {
+  font-family: 'JetBrains Mono', monospace; font-size: 10px;
+  letter-spacing: 0.15em; text-transform: uppercase; color: var(--muted);
+}
+.hero-meta b {
+  display: block; margin-bottom: 6px;
+  font-family: 'Fraunces', serif; font-size: 16px;
+  letter-spacing: 0; text-transform: none; color: var(--ink); font-weight: 400;
+}
+
+/* Hero composition — right side */
+.hero-comp {
+  position: relative; aspect-ratio: 4/5; max-width: 480px; margin-left: auto;
+}
+.hero-comp .ph {
+  position: absolute; inset: 0;
+}
+.hero-comp .stamp {
+  position: absolute; top: -20px; right: -20px;
+  width: 100px; height: 100px; border-radius: 50%;
+  background: var(--accent); color: var(--cream);
+  display: flex; align-items: center; justify-content: center;
+  flex-direction: column; font-family: 'JetBrains Mono', monospace;
+  font-size: 9px; letter-spacing: 0.18em; text-transform: uppercase;
+  text-align: center; line-height: 1.4;
+  z-index: 2;
+}
+.hero-comp .stamp b {
+  font-family: 'Fraunces', serif; font-style: italic;
+  font-size: 22px; letter-spacing: 0; margin-bottom: 4px; font-weight: 400;
+}
+.hero-comp .ticker {
+  position: absolute; bottom: -24px; left: 0; right: 30%;
+  background: var(--ink); color: var(--cream);
+  padding: 14px 18px;
+  font-family: 'JetBrains Mono', monospace; font-size: 10px;
+  letter-spacing: 0.15em; text-transform: uppercase;
+  display: flex; justify-content: space-between;
+}
+
+/* ——— Soft running line ——— */
+.tape {
+  background: var(--ink); color: var(--cream);
+  padding: 22px 0; overflow: hidden;
+  border-top: 1px solid var(--line);
+}
+.tape-track {
+  display: flex; gap: 60px; white-space: nowrap;
+  animation: scroll 50s linear infinite;
+  font-family: 'Fraunces', serif; font-style: italic;
+  font-size: 28px; align-items: center;
+  font-weight: 300;
+}
+.tape-track .dot {
+  width: 8px; height: 8px; border-radius: 50%; background: var(--accent);
+  display: inline-block; flex-shrink: 0;
+}
+@keyframes scroll { to { transform: translateX(-50%); } }
+
+/* ——— Concept ——— */
+.concept {
+  background: var(--cream);
+  border-bottom: 1px solid var(--line);
+}
+.concept-grid {
+  display: grid; grid-template-columns: 1fr 1fr; gap: 100px;
+  align-items: start;
+}
+@media (max-width: 960px) { .concept-grid { grid-template-columns: 1fr; gap: 50px; } }
+.concept h2 {
+  font-size: clamp(40px, 5vw, 76px); margin-bottom: 36px;
+}
+.concept p {
+  font-size: 17px; line-height: 1.75; color: var(--ink-soft); margin-bottom: 18px;
+  max-width: 480px;
+}
+.concept p b { color: var(--ink); font-weight: 500; }
+
+/* Three-card concept */
+.three-cards {
+  display: grid; grid-template-columns: 1fr; gap: 1px;
+  background: var(--line);
+  border: 1px solid var(--line);
+}
+.three-card {
+  background: var(--cream); padding: 32px 30px;
+  display: grid; grid-template-columns: 100px 1fr auto; gap: 24px;
+  align-items: center;
+}
+.three-card .place {
+  font-family: 'JetBrains Mono', monospace; font-size: 10px;
+  letter-spacing: 0.18em; text-transform: uppercase; color: var(--accent);
+}
+.three-card .what {
+  font-family: 'Fraunces', serif; font-size: 22px; font-weight: 400;
+}
+.three-card .what em { font-style: italic; color: var(--ink-soft); font-size: 15px; display: block; margin-top: 4px; }
+.three-card .year {
+  font-family: 'Fraunces', serif; font-size: 18px; color: var(--muted);
+  font-variant-numeric: tabular-nums;
+}
+
+/* ——— Signature dishes ——— */
+.dishes {
+  background: var(--paper);
+}
+.dishes-head {
+  display: flex; justify-content: space-between; align-items: flex-end;
+  margin-bottom: 60px; flex-wrap: wrap; gap: 20px;
+}
+.dishes-head h2 { font-size: clamp(40px, 5vw, 76px); }
+.dishes-head a {
+  font-family: 'JetBrains Mono', monospace; font-size: 11px;
+  letter-spacing: 0.2em; text-transform: uppercase;
+  color: var(--ink); text-decoration: none;
+  border-bottom: 1px solid var(--accent); padding-bottom: 4px;
+}
+
+.dish-rail {
+  display: grid; grid-template-columns: repeat(4, 1fr); gap: 28px;
+}
+@media (max-width: 900px) { .dish-rail { grid-template-columns: repeat(2, 1fr); } }
+@media (max-width: 540px) { .dish-rail { grid-template-columns: 1fr; } }
+
+.dish {
+  background: var(--cream);
+  border: 1px solid var(--line);
+  transition: border-color .3s var(--ease);
+}
+.dish:hover { border-color: var(--accent); }
+.dish-img { aspect-ratio: 4/3; }
+.dish-body { padding: 22px 22px 22px; }
+.dish-n {
+  font-family: 'JetBrains Mono', monospace; font-size: 10px;
+  letter-spacing: 0.18em; color: var(--accent); margin-bottom: 10px;
+}
+.dish-name {
+  font-family: 'Fraunces', serif; font-size: 21px; line-height: 1.15;
+  margin-bottom: 8px; font-weight: 400;
+}
+.dish-desc { font-size: 13px; line-height: 1.6; color: var(--ink-soft); margin-bottom: 18px; min-height: 42px; }
+.dish-foot {
+  display: flex; justify-content: space-between; align-items: center;
+  padding-top: 14px; border-top: 1px solid var(--line-soft);
+}
+.dish-price { font-family: 'Fraunces', serif; font-size: 19px; font-variant-numeric: tabular-nums; }
+.dish-add {
+  background: transparent; color: var(--ink); border: 1px solid var(--ink);
+  padding: 6px 14px; font-family: 'JetBrains Mono', monospace;
+  font-size: 10px; letter-spacing: 0.15em; text-transform: uppercase;
+  cursor: pointer; transition: all .25s var(--ease);
+}
+.dish-add:hover { background: var(--ink); color: var(--cream); }
+
+/* ——— Three pathways ——— */
+.paths { background: var(--cream); border-top: 1px solid var(--line); }
+.paths-head { text-align: center; margin-bottom: 70px; }
+.paths-head h2 { font-size: clamp(42px, 5vw, 76px); }
+
+.path-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 28px; }
+@media (max-width: 900px) { .path-grid { grid-template-columns: 1fr; } }
+.path {
+  padding: 50px 36px 40px; position: relative;
+  background: var(--paper); border: 1px solid var(--line);
+  text-decoration: none; color: var(--ink); display: block;
+  transition: all .3s var(--ease);
+}
+.path:hover { background: var(--cream); border-color: var(--ink); }
+.path .step {
+  font-family: 'JetBrains Mono', monospace; font-size: 10px;
+  letter-spacing: 0.2em; color: var(--muted); margin-bottom: 28px;
+}
+.path .step .num {
+  font-family: 'Fraunces', serif; font-size: 56px; font-weight: 300;
+  color: var(--ink); display: block; margin-bottom: 6px; line-height: 1;
+}
+.path h3 {
+  font-family: 'Fraunces', serif; font-weight: 400;
+  font-size: 28px; margin-bottom: 14px;
+}
+.path p { color: var(--ink-soft); font-size: 14px; line-height: 1.7; }
+.path .arrow {
+  margin-top: 28px; padding-top: 18px;
+  border-top: 1px solid var(--line);
+  font-family: 'JetBrains Mono', monospace; font-size: 11px;
+  letter-spacing: 0.2em; text-transform: uppercase;
+  display: flex; justify-content: space-between; align-items: center;
+}
+.path .arrow span:last-child { color: var(--accent); font-size: 16px; transition: transform .25s var(--ease); }
+.path:hover .arrow span:last-child { transform: translateX(6px); }
+
+/* ——— Word of mouth ——— */
+.quotes { background: var(--paper); padding: 100px 0 120px; }
+.quote-block {
+  max-width: 760px; margin: 0 auto;
+  text-align: center;
+}
+.quote-block .mark {
+  width: 12px; height: 12px; border-radius: 50%; background: var(--accent);
+  margin: 0 auto 40px;
+}
+.quote-block p {
+  font-family: 'Fraunces', serif; font-weight: 300; font-style: italic;
+  font-size: clamp(28px, 3.5vw, 44px); line-height: 1.35;
+  letter-spacing: -0.01em;
+}
+.quote-block .source {
+  font-family: 'JetBrains Mono', monospace; font-size: 11px;
+  letter-spacing: 0.2em; text-transform: uppercase;
+  color: var(--muted); margin-top: 36px;
+}
+</style>
+</head>
+<body>
+<script src="shared/nav.js"></script>
+<script>renderNav('home');</script>
+
+<main>
+<section class="hero">
+  <div class="container">
+    <div class="hero-grid">
+      <div class="reveal">
+        <div class="hero-kicker">Heinsberg · seit 2019</div>
+        <h1>
+          Drei Küchen,<br/>
+          <em>ein Holzhaus.</em>
+        </h1>
+        <p class="lede">
+          Vietnamesische Pho, japanisches Sushi, thailändisches Curry —
+          handgemacht in einer kleinen Stube an der Hochstraße. 17 Plätze.
+        </p>
+        <div class="hero-ctas">
+          <a href="reservieren.html" class="btn">Reservieren</a>
+          <a href="speisekarte.html" class="btn btn-ghost">Karte ansehen</a>
+        </div>
+        <div class="hero-meta">
+          <div class="item"><b>17 Plätze</b>Reservierung empfohlen</div>
+          <div class="item"><b>Di–So geöffnet</b>Ruhetag Montag</div>
+          <div class="item"><b>Abholen möglich</b>25 Min Vorlauf</div>
+        </div>
+      </div>
+      <div class="hero-comp reveal">
+        <div class="ph" data-label="Foto · Pho-Schale auf Holztisch"></div>
+        <div class="stamp"><b>est.</b><span>2019</span></div>
+        <div class="ticker">
+          <span>N° 22 · Pho Rind</span>
+          <span>14,90 €</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Running tape -->
+<div class="tape">
+  <div class="tape-track">
+    <span>Pho</span><span class="dot"></span>
+    <span>Sushi</span><span class="dot"></span>
+    <span>Gyoza</span><span class="dot"></span>
+    <span>Ramen</span><span class="dot"></span>
+    <span>Bánh mì</span><span class="dot"></span>
+    <span>Tom Yum</span><span class="dot"></span>
+    <span>Curry</span><span class="dot"></span>
+    <span>Tempura</span><span class="dot"></span>
+    <span>Pho</span><span class="dot"></span>
+    <span>Sushi</span><span class="dot"></span>
+    <span>Gyoza</span><span class="dot"></span>
+    <span>Ramen</span><span class="dot"></span>
+    <span>Bánh mì</span><span class="dot"></span>
+    <span>Tom Yum</span><span class="dot"></span>
+    <span>Curry</span><span class="dot"></span>
+    <span>Tempura</span><span class="dot"></span>
+  </div>
+</div>
+
+<!-- Concept -->
+<section class="concept">
+  <div class="container">
+    <div class="concept-grid reveal">
+      <div>
+        <div class="section-label">Konzept</div>
+        <h2>Keine Fusion.<br/>Drei Handwerke.</h2>
+        <p>
+          Wir mischen nicht — wir <b>kochen drei Küchen sauber</b>.
+          Vietnam, Japan, Thailand. Jede mit eigenen Brühen, eigenen Schnitten, eigener Schärfe.
+        </p>
+        <p>
+          Die Stube an der Hochstraße ist klein. 17 Plätze, offene Küche,
+          gedämpftes Licht. Kein Lärm, kein Schnickschnack.
+        </p>
+        <div style="display:flex; gap:8px; flex-wrap:wrap; margin-top: 28px;">
+          <span class="chip">Tägl. Markt</span>
+          <span class="chip">12h Brühen</span>
+          <span class="chip">Hand gerollt</span>
+          <span class="chip">Offene Küche</span>
+        </div>
+      </div>
+      <div class="three-cards">
+        <div class="three-card">
+          <span class="place">Saigon</span>
+          <div class="what">Vietnamesisch<em>Pho, Sommerrollen, Bánh mì</em></div>
+          <span class="year">N° 01</span>
+        </div>
+        <div class="three-card">
+          <span class="place">Tokio</span>
+          <div class="what">Japanisch<em>Sushi, Ramen, Gyoza, Tempura</em></div>
+          <span class="year">N° 02</span>
+        </div>
+        <div class="three-card">
+          <span class="place">Bangkok</span>
+          <div class="what">Thai<em>Curry, Tom Yum, Pad Thai</em></div>
+          <span class="year">N° 03</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Signature dishes -->
+<section class="dishes">
+  <div class="container">
+    <div class="dishes-head reveal">
+      <div>
+        <div class="section-label">Aus der Küche</div>
+        <h2>Signature</h2>
+      </div>
+      <a href="speisekarte.html">Ganze Karte →</a>
+    </div>
+    <div class="dish-rail">
+      <div class="dish reveal">
+        <div class="dish-img ph" data-label="Foto · Pho Rind"></div>
+        <div class="dish-body">
+          <div class="dish-n">N° 22 · Vietnam</div>
+          <div class="dish-name">Pho · Rindfleisch</div>
+          <div class="dish-desc">Reisbandnudeln, Koriander, Zwiebeln, 12h-Knochenbrühe.</div>
+          <div class="dish-foot">
+            <div class="dish-price">14,90 €</div>
+            <button class="dish-add">+ Hinzu</button>
+          </div>
+        </div>
+      </div>
+      <div class="dish reveal">
+        <div class="dish-img ph" data-label="Foto · Tonkotsu Ramen"></div>
+        <div class="dish-body">
+          <div class="dish-n">N° 46 · Japan</div>
+          <div class="dish-name">Tonkotsu Ramen</div>
+          <div class="dish-desc">Hausgemachte Nudeln, Schweinebauch, Ei mit flüssigem Dotter.</div>
+          <div class="dish-foot">
+            <div class="dish-price">16,50 €</div>
+            <button class="dish-add">+ Hinzu</button>
+          </div>
+        </div>
+      </div>
+      <div class="dish reveal">
+        <div class="dish-img ph" data-label="Foto · Sushi Boot"></div>
+        <div class="dish-body">
+          <div class="dish-n">N° 78 · Japan</div>
+          <div class="dish-name">Sushi Boot · 16 St.</div>
+          <div class="dish-desc">Tageswahl von Nigiri und Maki, im Holzboot.</div>
+          <div class="dish-foot">
+            <div class="dish-price">28,00 €</div>
+            <button class="dish-add">+ Hinzu</button>
+          </div>
+        </div>
+      </div>
+      <div class="dish reveal">
+        <div class="dish-img ph" data-label="Foto · Tom Yum Suppe"></div>
+        <div class="dish-body">
+          <div class="dish-n">N° 55 · Thai</div>
+          <div class="dish-name">Tom Yum · Garnele</div>
+          <div class="dish-desc">Zitronengras, Galgant, Kaffirlimettenblatt, Chili.</div>
+          <div class="dish-foot">
+            <div class="dish-price">13,90 €</div>
+            <button class="dish-add">+ Hinzu</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Three paths -->
+<section class="paths">
+  <div class="container">
+    <div class="paths-head reveal">
+      <div class="section-label" style="display:inline-flex;">Drei Wege zu uns</div>
+      <h2>Komm vorbei.</h2>
+    </div>
+    <div class="path-grid">
+      <a href="reservieren.html" class="path reveal">
+        <div class="step"><span class="num">01</span>Reservieren</div>
+        <h3>Tisch bei uns.</h3>
+        <p>Freitag und Samstag immer ausgebucht. Reservierung in 30 Sekunden — Tag, Zeit, Personen, fertig.</p>
+        <div class="arrow"><span>Tisch wählen</span><span>→</span></div>
+      </a>
+      <a href="bestellen.html" class="path reveal">
+        <div class="step"><span class="num">02</span>Abholen</div>
+        <h3>Bestellen & holen.</h3>
+        <p>25 Minuten Vorlauf, dann warm aus der Stube. Wir packen selbst — kein Lieferdienst dazwischen.</p>
+        <div class="arrow"><span>Zur Bestellung</span><span>→</span></div>
+      </a>
+      <a href="catering.html" class="path reveal">
+        <div class="step"><span class="num">03</span>Catering</div>
+        <h3>Wir kommen.</h3>
+        <p>Geburtstag, Firmenfeier, Hochzeit. Live-Sushi-Bar oder warm geliefert — ab 20 Personen.</p>
+        <div class="arrow"><span>Anfragen</span><span>→</span></div>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- Quote -->
+<section class="quotes">
+  <div class="container">
+    <div class="quote-block reveal">
+      <div class="mark"></div>
+      <p>„Die beste Pho außerhalb von Saigon. Ich komme alle zwei Wochen aus Aachen her."</p>
+      <div class="source">— Stadtmagazin Heinsberg, 2024</div>
+    </div>
+  </div>
+</section>
+
+</main>
+<script>renderFooter();</script>
+</body>
+</html>

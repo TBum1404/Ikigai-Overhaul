@@ -1,0 +1,246 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8"/>
+<title>IKIGAI · Catering</title>
+<meta name="viewport" content="width=device-width,initial-scale=1"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300;9..144,400;9..144,500&family=Inter+Tight:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet"/>
+<link rel="stylesheet" href="shared/styles.css"/>
+<style>
+.cat-hero {
+  padding: 140px 0 90px; background: var(--cream);
+  border-bottom: 1px solid var(--line);
+}
+.cat-hero h1 {
+  font-family: 'Fraunces', serif; font-weight: 300;
+  font-size: clamp(58px, 9vw, 140px); line-height: .92;
+  margin: 18px 0 24px; letter-spacing: -0.03em; max-width: 920px;
+}
+.cat-hero h1 em { font-style: italic; }
+.cat-hero p.sub { font-family: 'Fraunces', serif; font-style: italic; max-width: 600px; font-size: 22px; color: var(--ink-soft); line-height: 1.5; }
+
+.formats { background: var(--paper); }
+.formats-grid {
+  display: grid; grid-template-columns: repeat(3,1fr); gap: 0;
+  border: 1px solid var(--line);
+  background: var(--line);
+  gap: 1px;
+}
+@media(max-width:900px) { .formats-grid { grid-template-columns: 1fr; } }
+.format-card {
+  background: var(--cream); padding: 50px 36px;
+  transition: background .3s var(--ease);
+}
+.format-card:hover { background: var(--paper); }
+.format-card .n {
+  font-family: 'JetBrains Mono', monospace; font-size: 11px;
+  letter-spacing: 0.2em; color: var(--accent); margin-bottom: 24px;
+  display: flex; align-items: center; gap: 12px;
+}
+.format-card .n::before { content: ''; width: 18px; height: 1px; background: var(--accent); }
+.format-card h3 { font-family: 'Fraunces', serif; font-weight: 400; font-size: 30px; margin-bottom: 8px; }
+.format-card .mini { font-family: 'JetBrains Mono', monospace; font-size: 10px; letter-spacing: 0.15em; color: var(--muted); text-transform: uppercase; margin-bottom: 22px; }
+.format-card p { color: var(--ink-soft); font-size: 14px; line-height: 1.7; margin-bottom: 26px; }
+.format-card .price { font-family: 'Fraunces', serif; font-size: 22px; padding-top: 18px; border-top: 1px solid var(--line); display: flex; justify-content: space-between; align-items: baseline; }
+.format-card .price small { font-family: 'JetBrains Mono', monospace; font-size: 10px; color: var(--muted); letter-spacing: 0.12em; text-transform: uppercase; }
+
+.cat-request { background: var(--cream); border-top: 1px solid var(--line); }
+.cat-request-inner { max-width: 720px; margin: 0 auto; padding: 0 36px; }
+.cat-request h2 {
+  font-family: 'Fraunces', serif; font-weight: 300;
+  font-size: clamp(44px, 5vw, 76px); line-height: 1; margin-bottom: 50px;
+  text-align: center;
+}
+.cat-paper {
+  background: var(--paper); padding: 50px 48px;
+  border: 1px solid var(--line);
+}
+@media(max-width:600px){ .cat-paper { padding: 32px 24px; } }
+
+.cat-step { margin-bottom: 36px; }
+.cat-step .step-h {
+  font-family: 'JetBrains Mono', monospace; font-size: 10px;
+  letter-spacing: 0.2em; text-transform: uppercase; color: var(--accent);
+  margin-bottom: 18px; display: flex; align-items: center; gap: 12px;
+}
+.cat-step .step-h::before { content: ''; width: 18px; height: 1px; background: var(--accent); }
+.cat-step h3 { font-family: 'Fraunces', serif; font-weight: 400; font-size: 22px; margin-bottom: 16px; }
+
+.cat-options { display: grid; grid-template-columns: repeat(3,1fr); gap: 8px; }
+@media (max-width: 600px) { .cat-options { grid-template-columns: 1fr 1fr; } }
+.cat-options label {
+  background: var(--cream); border: 1px solid var(--line);
+  padding: 14px; cursor: pointer; text-align: center;
+  font-family: 'Fraunces', serif; font-size: 14px;
+  transition: all .2s; position: relative;
+}
+.cat-options label .sub { display: block; font-family: 'JetBrains Mono', monospace; font-size: 9px; color: var(--muted); letter-spacing: 0.12em; margin-top: 4px; text-transform: uppercase; }
+.cat-options label:hover { border-color: var(--ink); }
+.cat-options input { display: none; }
+.cat-options input:checked + label { background: var(--ink); color: var(--cream); border-color: var(--ink); }
+.cat-options input:checked + label .sub { color: color-mix(in oklab, var(--cream) 70%, transparent); }
+
+.budget-readout {
+  background: var(--cream); padding: 18px 20px; margin-top: 18px;
+  font-family: 'JetBrains Mono', monospace; font-size: 11px; color: var(--ink-soft);
+  letter-spacing: 0.05em; border-left: 2px solid var(--accent);
+}
+.budget-readout b { font-family: 'Fraunces', serif; font-size: 22px; color: var(--ink); font-weight: 400; letter-spacing: 0; display: block; margin: 6px 0; }
+.budget-readout small { display: block; font-size: 10px; color: var(--muted); margin-top: 4px; letter-spacing: 0.1em; text-transform: uppercase; }
+
+.range-input { width: 100%; -webkit-appearance: none; appearance: none; height: 3px; background: var(--line); outline: none; margin: 14px 0 6px; }
+.range-input::-webkit-slider-thumb { -webkit-appearance: none; appearance: none; width: 22px; height: 22px; background: var(--accent); cursor: pointer; border-radius: 50%; }
+.range-input::-moz-range-thumb { width: 22px; height: 22px; background: var(--accent); cursor: pointer; border-radius: 50%; border: none; }
+
+.cat-submit {
+  display: block; width: 100%; background: var(--ink); color: var(--cream);
+  border: none; padding: 18px; font-family: 'JetBrains Mono', monospace; font-size: 11px;
+  letter-spacing: 0.22em; text-transform: uppercase; cursor: pointer;
+  transition: all .25s var(--ease); margin-top: 22px;
+}
+.cat-submit:hover { background: var(--accent); }
+.cat-success { text-align: center; padding: 40px 0; }
+.success-mark { width: 70px; height: 70px; border-radius: 50%; background: var(--accent); color: var(--cream); display: flex; align-items: center; justify-content: center; margin: 0 auto 24px; font-size: 30px; }
+</style>
+</head>
+<body>
+<script src="shared/nav.js"></script>
+<script>renderNav('catering');</script>
+
+<main>
+  <section class="cat-hero">
+    <div class="container">
+      <div class="section-label">Catering</div>
+      <h1>Wir kommen<br/><em>zu dir.</em></h1>
+      <p class="sub">Geburtstage, Firmenfeiern, Hochzeiten — live vor Ort gekocht oder warm geliefert. Ab 20 Personen.</p>
+    </div>
+  </section>
+
+  <section class="formats">
+    <div class="container">
+      <div class="reveal" style="text-align:center; margin-bottom: 50px;">
+        <div class="section-label" style="display:inline-flex;">Drei Formate</div>
+      </div>
+      <div class="formats-grid reveal">
+        <div class="format-card">
+          <div class="n">N° 01 — Delivery</div>
+          <h3>Bento</h3>
+          <div class="mini">ab 20 Personen</div>
+          <p>Hausgemachte Bento-Boxen, warm geliefert. Drei Komponenten pro Box — wir packen, du servierst.</p>
+          <div class="price"><span>ab 18 €</span><small>pro Person</small></div>
+        </div>
+        <div class="format-card">
+          <div class="n">N° 02 — Live</div>
+          <h3>Sushi Bar</h3>
+          <div class="mini">ab 30 Personen</div>
+          <p>Unser Sushi-Meister kommt mit — frisch vor den Gästen gerollt. Show und Hauptgang in einem.</p>
+          <div class="price"><span>ab 45 €</span><small>pro Person</small></div>
+        </div>
+        <div class="format-card">
+          <div class="n">N° 03 — Komplett</div>
+          <h3>Full Event</h3>
+          <div class="mini">ab 40 Personen</div>
+          <p>3-Gang-Menü mit Service. Wir bringen Geschirr, Kellner, Bar — du bringst die Gäste.</p>
+          <div class="price"><span>ab 78 €</span><small>pro Person</small></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="cat-request">
+    <div class="cat-request-inner">
+      <div class="section-label" style="display:flex; justify-content:center; margin-bottom: 12px;">Anfrage</div>
+      <h2>Erzähl uns von eurem Event.</h2>
+
+      <div class="cat-paper">
+        <div id="cat-form">
+          <div class="cat-step">
+            <div class="step-h">01 · Anlass</div>
+            <div class="cat-options">
+              <input type="radio" id="o1" name="occ" checked/><label for="o1">Firmenfeier<span class="sub">Team · Offsite</span></label>
+              <input type="radio" id="o2" name="occ"/><label for="o2">Geburtstag<span class="sub">Privat</span></label>
+              <input type="radio" id="o3" name="occ"/><label for="o3">Hochzeit<span class="sub">Zeremonie</span></label>
+              <input type="radio" id="o4" name="occ"/><label for="o4">Konferenz<span class="sub">Business</span></label>
+              <input type="radio" id="o5" name="occ"/><label for="o5">Familienfeier<span class="sub">Privat</span></label>
+              <input type="radio" id="o6" name="occ"/><label for="o6">Anderes<span class="sub">Erzähl uns</span></label>
+            </div>
+          </div>
+
+          <div class="cat-step">
+            <div class="step-h">02 · Format</div>
+            <div class="cat-options">
+              <input type="radio" id="f1" name="fmt" checked/><label for="f1">Bento<span class="sub">ab 18 €/P</span></label>
+              <input type="radio" id="f2" name="fmt"/><label for="f2">Live Sushi<span class="sub">ab 45 €/P</span></label>
+              <input type="radio" id="f3" name="fmt"/><label for="f3">Full Event<span class="sub">ab 78 €/P</span></label>
+            </div>
+          </div>
+
+          <div class="cat-step">
+            <div class="step-h">03 · Gäste & Datum</div>
+            <div class="field">
+              <label>Anzahl Gäste · <span id="guest-count" style="color:var(--accent); font-family:'Fraunces',serif; font-size:16px; letter-spacing:0; text-transform:none;">40</span></label>
+              <input type="range" min="20" max="200" step="5" value="40" class="range-input" id="guests"/>
+            </div>
+            <div class="field-row">
+              <div class="field"><label>Datum</label><input type="date"/></div>
+              <div class="field"><label>Uhrzeit</label><input type="time"/></div>
+            </div>
+            <div class="field"><label>Ort · Adresse</label><input type="text" placeholder="Straße, PLZ, Ort"/></div>
+            <div class="budget-readout">
+              Schätzung
+              <b id="budget">720 – 1.000 €</b>
+              <small>Unverbindlich · finaler Preis nach Gespräch</small>
+            </div>
+          </div>
+
+          <div class="cat-step">
+            <div class="step-h">04 · Kontakt</div>
+            <div class="field-row">
+              <div class="field"><label>Name</label><input type="text"/></div>
+              <div class="field"><label>Firma · optional</label><input type="text"/></div>
+            </div>
+            <div class="field-row">
+              <div class="field"><label>E-Mail</label><input type="email"/></div>
+              <div class="field"><label>Telefon</label><input type="tel"/></div>
+            </div>
+            <div class="field"><label>Allergien, Wünsche, Fragen</label><textarea placeholder="Vegetarische Anteile? Glutenfrei? Besondere Wünsche?"></textarea></div>
+          </div>
+
+          <button class="cat-submit" onclick="submitCat()">Unverbindliche Anfrage senden →</button>
+        </div>
+        <div id="cat-done" class="cat-success" style="display:none;">
+          <div class="success-mark">✓</div>
+          <h3 style="font-family:'Fraunces',serif; font-weight:300; font-size: 40px; margin-bottom: 14px; letter-spacing:-0.02em;">Anfrage angekommen.</h3>
+          <p style="color: var(--ink-soft); max-width: 420px; margin: 0 auto 28px; font-family: 'Fraunces', serif; font-style: italic;">Wir melden uns innerhalb von 24 Stunden telefonisch.</p>
+          <a href="index.html" class="btn">Zur Startseite</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<script>
+const g = document.getElementById('guests');
+const gc = document.getElementById('guest-count');
+const bg = document.getElementById('budget');
+function updateBudget() {
+  const n = parseInt(g.value);
+  const fmt = document.querySelector('input[name="fmt"]:checked').id;
+  const rates = { f1: [18, 25], f2: [45, 60], f3: [78, 110] };
+  const [lo, hi] = rates[fmt];
+  gc.textContent = n;
+  bg.textContent = `${(n*lo).toLocaleString('de-DE')} – ${(n*hi).toLocaleString('de-DE')} €`;
+}
+g.addEventListener('input', updateBudget);
+document.querySelectorAll('input[name="fmt"]').forEach(i => i.addEventListener('change', updateBudget));
+updateBudget();
+function submitCat() {
+  document.getElementById('cat-form').style.display = 'none';
+  document.getElementById('cat-done').style.display = 'block';
+}
+</script>
+
+<script>renderFooter();</script>
+</body>
+</html>

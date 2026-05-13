@@ -1,0 +1,189 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8"/>
+<title>IKIGAI · Konzept</title>
+<meta name="viewport" content="width=device-width,initial-scale=1"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300;9..144,400;9..144,500&family=Inter+Tight:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet"/>
+<link rel="stylesheet" href="shared/styles.css"/>
+<style>
+.u-hero { padding: 140px 0 100px; background: var(--cream); border-bottom: 1px solid var(--line); }
+.u-hero h1 { font-family:'Fraunces',serif; font-weight: 300; font-size: clamp(58px, 9vw, 140px); line-height: .92; margin: 20px 0 28px; letter-spacing: -0.03em; max-width: 920px; }
+.u-hero h1 em { font-style: italic; }
+.u-hero .lede { font-family:'Fraunces',serif; font-style: italic; font-size: 22px; line-height: 1.55; max-width: 640px; color: var(--ink-soft); }
+
+.story { padding: 110px 0; background: var(--paper); }
+.story-grid {
+  display: grid; grid-template-columns: 1.2fr 1fr; gap: 80px;
+  align-items: center;
+}
+@media (max-width: 900px) { .story-grid { grid-template-columns: 1fr; gap: 50px; } }
+.story-grid p {
+  font-size: 17px; line-height: 1.75; color: var(--ink-soft); margin-bottom: 20px;
+}
+.story-grid p b { color: var(--ink); font-weight: 500; }
+.story-grid h2 { font-size: clamp(40px, 5vw, 76px); margin-bottom: 36px; }
+.story-photo { aspect-ratio: 3/4; }
+
+/* Numbers */
+.numbers { background: var(--cream); padding: 110px 0; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+.numbers-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1px; background: var(--line); border: 1px solid var(--line); }
+@media(max-width:900px){ .numbers-grid { grid-template-columns: 1fr 1fr; } }
+.num-cell { background: var(--cream); padding: 50px 36px; }
+.num-cell .big {
+  font-family: 'Fraunces', serif; font-weight: 300;
+  font-size: clamp(64px, 7vw, 96px); line-height: 1;
+  letter-spacing: -0.025em; margin-bottom: 16px;
+}
+.num-cell .big em { font-style: italic; color: var(--accent); }
+.num-cell .lbl { font-family: 'JetBrains Mono', monospace; font-size: 10px; letter-spacing: 0.2em; text-transform: uppercase; color: var(--muted); margin-bottom: 8px; }
+.num-cell .desc { font-size: 13px; color: var(--ink-soft); line-height: 1.6; }
+
+/* Quote band */
+.qbnd { padding: 120px 0; background: var(--ink); color: var(--cream); text-align: center; }
+.qbnd .mark { width: 12px; height: 12px; border-radius: 50%; background: var(--accent); margin: 0 auto 40px; }
+.qbnd p { font-family: 'Fraunces', serif; font-weight: 300; font-style: italic; font-size: clamp(28px, 3.5vw, 44px); line-height: 1.4; letter-spacing: -0.01em; max-width: 820px; margin: 0 auto; }
+.qbnd .src { font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 0.2em; text-transform: uppercase; color: color-mix(in oklab, var(--cream) 50%, transparent); margin-top: 40px; }
+
+/* Values */
+.values { padding: 110px 0; background: var(--paper); }
+.values h2 { font-family:'Fraunces',serif; font-weight: 300; font-size: clamp(42px, 5vw, 72px); margin-bottom: 60px; max-width: 600px; }
+.value-list { display: grid; grid-template-columns: 1fr; gap: 1px; background: var(--line); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+.value {
+  background: var(--paper); padding: 36px 0;
+  display: grid; grid-template-columns: 100px 1fr 1.5fr; gap: 40px; align-items: baseline;
+}
+@media(max-width:700px){ .value { grid-template-columns: 1fr; gap: 12px; padding: 28px 0; } }
+.value .n { font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 0.2em; color: var(--accent); }
+.value h3 { font-family: 'Fraunces', serif; font-weight: 400; font-size: 28px; }
+.value p { color: var(--ink-soft); font-size: 15px; line-height: 1.75; }
+
+/* CTA */
+.u-cta { padding: 130px 0; text-align: center; background: var(--cream); border-top: 1px solid var(--line); }
+.u-cta h2 { font-family:'Fraunces',serif; font-weight: 300; font-size: clamp(52px, 7vw, 110px); line-height: 1; letter-spacing: -0.03em; margin-bottom: 32px; }
+.u-cta h2 em { font-style: italic; }
+.u-cta .btns { display: flex; gap: 14px; justify-content: center; margin-top: 40px; flex-wrap: wrap; }
+</style>
+</head>
+<body>
+<script src="shared/nav.js"></script>
+<script>renderNav('about');</script>
+
+<main>
+  <section class="u-hero">
+    <div class="container">
+      <div class="section-label">Konzept</div>
+      <h1>Drei Küchen.<br/>Eine <em>Leidenschaft.</em></h1>
+      <p class="lede">
+        Wir kochen keine Fusion. Wir kochen drei Küchen sauber —
+        Vietnam, Japan, Thailand. Jede mit eigenen Brühen, eigenen Schnitten, eigener Schärfe.
+      </p>
+    </div>
+  </section>
+
+  <section class="story">
+    <div class="container">
+      <div class="story-grid reveal">
+        <div class="ph story-photo" data-label="Foto · Linh in der Küche"></div>
+        <div>
+          <div class="section-label">Kapitel I</div>
+          <h2>Von Saigon nach Heinsberg.</h2>
+          <p>
+            Unsere Küchenchefin Linh ist in Saigon aufgewachsen — drei Generationen Pho-Köche vor ihr.
+            <b>2009</b> kam sie für die Sushi-Lehre nach Düsseldorf.
+            <b>2014</b> nach Chiang Mai fürs Curry. <b>2019</b> öffnete sie die kleine Stube in der Hochstraße.
+          </p>
+          <p style="font-family: 'Fraunces', serif; font-style: italic; font-size: 20px; color: var(--ink); margin-top: 32px; padding-left: 24px; border-left: 2px solid var(--accent);">
+            „Warum Heinsberg? Weil hier niemand etwas Echtes gemacht hat."
+          </p>
+          <p style="font-family: 'JetBrains Mono', monospace; font-size: 11px; color: var(--muted); letter-spacing: 0.15em; text-transform: uppercase; margin-top: 14px;">— Linh, Küchenchefin</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="numbers">
+    <div class="container">
+      <div class="reveal" style="margin-bottom: 50px;">
+        <div class="section-label">Auf einen Blick</div>
+      </div>
+      <div class="numbers-grid reveal">
+        <div class="num-cell">
+          <div class="lbl">Seit</div>
+          <div class="big">2019</div>
+          <div class="desc">An der Hochstraße in Heinsberg</div>
+        </div>
+        <div class="num-cell">
+          <div class="lbl">Plätze</div>
+          <div class="big"><em>17</em></div>
+          <div class="desc">Klein, ruhig, persönlich</div>
+        </div>
+        <div class="num-cell">
+          <div class="lbl">Küchen</div>
+          <div class="big">3</div>
+          <div class="desc">Vietnam · Japan · Thailand</div>
+        </div>
+        <div class="num-cell">
+          <div class="lbl">Brühe</div>
+          <div class="big">12h</div>
+          <div class="desc">Tägl. frisch gekocht</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="qbnd">
+    <div class="container">
+      <div class="reveal">
+        <div class="mark"></div>
+        <p>„Das Holz im Gastraum ist alte Eiche aus einem Heinsberger Bauernhof. Jeder Tisch hat 100 Jahre Geschichten, bevor wir dazukommen."</p>
+        <div class="src">— Linh, Küchenchefin</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="values">
+    <div class="container">
+      <div class="section-label">Was uns wichtig ist</div>
+      <h2>Vier Prinzipien.</h2>
+      <div class="value-list reveal">
+        <div class="value">
+          <span class="n">N° 01</span>
+          <h3>Frische</h3>
+          <p>Täglich frisch vom Markt. Fisch zweimal die Woche aus Rotterdam.</p>
+        </div>
+        <div class="value">
+          <span class="n">N° 02</span>
+          <h3>Handwerk</h3>
+          <p>Keine Tüten, keine Abkürzungen. Brühen 12h, Teig von Hand.</p>
+        </div>
+        <div class="value">
+          <span class="n">N° 03</span>
+          <h3>Gastfreundschaft</h3>
+          <p>17 Plätze, ein Team. Wir kennen die meisten Gäste beim Namen.</p>
+        </div>
+        <div class="value">
+          <span class="n">N° 04</span>
+          <h3>Ruhe</h3>
+          <p>Kein Musiklärm, kein Gedränge. Essen ist ein Moment — kein Event.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="u-cta">
+    <div class="container">
+      <div class="section-label" style="display:inline-flex;">Komm vorbei</div>
+      <h2>Der beste Tisch<br/>ist <em>deiner.</em></h2>
+      <div class="btns">
+        <a href="reservieren.html" class="btn">Reservieren</a>
+        <a href="speisekarte.html" class="btn btn-ghost">Karte ansehen</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<script>renderFooter();</script>
+</body>
+</html>

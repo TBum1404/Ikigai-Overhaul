@@ -1,0 +1,187 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8"/>
+<title>IKIGAI · Kontakt & Anfahrt</title>
+<meta name="viewport" content="width=device-width,initial-scale=1"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300;9..144,400;9..144,500&family=Inter+Tight:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet"/>
+<link rel="stylesheet" href="shared/styles.css"/>
+<style>
+.k-shell { min-height: 100vh; background: var(--paper); padding: 110px 0 100px; }
+.k-hero { text-align: center; padding: 30px 32px 70px; }
+.k-hero h1 { font-family: 'Fraunces', serif; font-weight: 300; font-size: clamp(56px, 8vw, 120px); line-height: .95; margin: 14px 0 18px; letter-spacing: -0.025em; }
+.k-hero .sub { font-family: 'Fraunces', serif; font-style: italic; font-size: 19px; color: var(--ink-soft); max-width: 520px; margin: 0 auto; }
+
+.k-grid {
+  display: grid; grid-template-columns: 1fr 1fr; gap: 50px;
+  max-width: 1200px; margin: 0 auto; padding: 0 36px;
+}
+@media(max-width:900px){ .k-grid{ grid-template-columns: 1fr; padding: 0 22px; } }
+
+.k-info { background: var(--cream); padding: 48px 44px; border: 1px solid var(--line); }
+.k-info h2 { font-family:'Fraunces',serif; font-weight:400; font-size:32px; margin-bottom: 28px; display: flex; align-items: center; gap: 12px; }
+.k-info h2::before { content: ''; width: 10px; height: 10px; border-radius: 50%; background: var(--accent); }
+.k-block { padding: 22px 0; border-bottom: 1px solid var(--line); }
+.k-block:last-child { border-bottom: none; padding-bottom: 0; }
+.k-block .lbl { font-family:'JetBrains Mono', monospace; font-size: 10px; letter-spacing: 0.2em; text-transform: uppercase; color: var(--muted); margin-bottom: 10px; }
+.k-block .val { font-family:'Fraunces',serif; font-size: 18px; line-height: 1.55; }
+.k-block .val a { color: var(--ink); text-decoration: none; border-bottom: 1px solid var(--accent); }
+.hours-grid { display: grid; grid-template-columns: 1fr auto; gap: 8px 20px; font-family: 'Fraunces', serif; font-size: 15px; margin-top: 4px; }
+.hours-grid .day { color: var(--ink-soft); }
+.hours-grid .time { color: var(--ink); font-variant-numeric: tabular-nums; }
+.hours-grid .closed { color: var(--muted); font-style: italic; }
+
+/* Map */
+.k-map { background: var(--cream); border: 1px solid var(--line); padding: 14px; }
+.k-map-inner { aspect-ratio: 3/4; background: var(--bone); position: relative; overflow: hidden; }
+.k-map svg { width: 100%; height: 100%; display: block; }
+.k-map-label {
+  position: absolute; bottom: 24px; left: 24px; right: 24px;
+  background: var(--cream); padding: 18px 22px;
+  border: 1px solid var(--line);
+}
+.k-map-label .name { font-family: 'Fraunces', serif; font-size: 20px; margin-bottom: 4px; display: flex; align-items: center; gap: 10px; }
+.k-map-label .name .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--accent); }
+.k-map-label .addr { font-family: 'JetBrains Mono', monospace; font-size: 11px; color: var(--muted); letter-spacing: 0.05em; margin-bottom: 10px; }
+.k-map-label a { color: var(--ink); text-decoration: none; font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 0.15em; text-transform: uppercase; border-bottom: 1px solid var(--accent); padding-bottom: 2px; }
+
+/* Contact form */
+.k-form { max-width: 760px; margin: 90px auto 0; padding: 0 36px; }
+.k-form-card { background: var(--ink); color: var(--cream); padding: 50px; }
+.k-form-card .section-label { color: var(--accent); }
+.k-form-card .section-label::before { background: var(--accent); }
+.k-form-card h2 { font-family:'Fraunces',serif; font-weight:300; font-size: clamp(36px, 4vw, 56px); margin-bottom: 8px; color: var(--cream); letter-spacing: -0.025em; }
+.k-form-card p { color: color-mix(in oklab, var(--cream) 75%, transparent); margin-bottom: 36px; font-family: 'Fraunces', serif; font-style: italic; font-size: 17px; }
+.k-form-card .field input, .k-form-card .field textarea {
+  background: transparent; color: var(--cream);
+  border-bottom: 1px solid rgba(250,246,236,.2);
+}
+.k-form-card .field input::placeholder, .k-form-card .field textarea::placeholder { color: rgba(250,246,236,.35); }
+.k-form-card .field label { color: color-mix(in oklab, var(--cream) 60%, transparent); }
+.k-form-card .field input:focus, .k-form-card .field textarea:focus { border-bottom-color: var(--accent); }
+.k-form-card .btn-submit {
+  background: var(--accent); color: var(--cream); border: none;
+  padding: 16px 30px; font-family: 'JetBrains Mono', monospace; font-size: 11px;
+  letter-spacing: 0.22em; text-transform: uppercase; cursor: pointer;
+  transition: all .25s var(--ease); margin-top: 14px;
+}
+.k-form-card .btn-submit:hover { background: var(--cream); color: var(--ink); }
+</style>
+</head>
+<body>
+<script src="shared/nav.js"></script>
+<script>renderNav('contact');</script>
+
+<main class="k-shell">
+  <div class="k-hero">
+    <div class="section-label" style="display:inline-flex;">Kontakt & Anfahrt</div>
+    <h1>Finde uns.</h1>
+    <p class="sub">Mitten in der Heinsberger Altstadt, zwischen Rathaus und Burgberg.</p>
+  </div>
+
+  <div class="k-grid">
+    <div class="k-info">
+      <h2>Hochstraße 31</h2>
+
+      <div class="k-block">
+        <div class="lbl">Adresse</div>
+        <div class="val">Hochstraße 31<br/>52525 Heinsberg</div>
+      </div>
+
+      <div class="k-block">
+        <div class="lbl">Kontakt</div>
+        <div class="val">
+          <a href="tel:+4924520000000">+49 2452 ·············</a><br/>
+          <a href="mailto:hallo@ikigai.de">hallo@ikigai.de</a>
+        </div>
+      </div>
+
+      <div class="k-block">
+        <div class="lbl">Öffnungszeiten</div>
+        <div class="hours-grid">
+          <span class="day">Montag</span><span class="time closed">Ruhetag</span>
+          <span class="day">Dienstag – Donnerstag</span><span class="time">17 – 22 Uhr</span>
+          <span class="day">Freitag – Samstag</span><span class="time">12 – 23 Uhr</span>
+          <span class="day">Sonntag</span><span class="time">12 – 22 Uhr</span>
+        </div>
+      </div>
+
+      <div class="k-block">
+        <div class="lbl">Anfahrt</div>
+        <div class="val" style="font-size: 14px; line-height: 1.8; font-family: 'Inter Tight', sans-serif; color: var(--ink-soft);">
+          Parkplatz Rathaus · 2 Min zu Fuß<br/>
+          Bushaltestelle „Marktplatz" · Linien 400, 403<br/>
+          Rollstuhlzugang · ebenerdig
+        </div>
+      </div>
+    </div>
+
+    <div class="k-map">
+      <div class="k-map-inner">
+        <svg viewBox="0 0 300 400">
+          <rect width="300" height="400" fill="#E8DFD0"/>
+          <!-- Soft park -->
+          <path d="M0 280 Q 80 260 150 290 T 300 270 L 300 400 L 0 400 Z" fill="#D8CFBE" opacity="0.7"/>
+          <!-- Streets -->
+          <g stroke="#C9BCA1" stroke-width="9" fill="none">
+            <path d="M0 90 L 300 110"/>
+            <path d="M150 0 L 170 400"/>
+            <path d="M0 250 L 300 240"/>
+            <path d="M240 0 L 260 400"/>
+          </g>
+          <path d="M0 150 Q 80 145 160 170 Q 240 190 320 180" stroke="#9C8E76" stroke-width="6" fill="none"/>
+          <!-- Buildings -->
+          <g fill="#BCAE92" opacity="0.55">
+            <rect x="20" y="60" width="30" height="20"/>
+            <rect x="70" y="50" width="25" height="30"/>
+            <rect x="210" y="60" width="40" height="25"/>
+            <rect x="30" y="200" width="35" height="30"/>
+            <rect x="220" y="210" width="40" height="25"/>
+            <rect x="80" y="320" width="40" height="30"/>
+            <rect x="200" y="310" width="45" height="30"/>
+          </g>
+          <!-- Pin -->
+          <g>
+            <circle cx="160" cy="180" r="34" fill="#C0392B" opacity="0.12">
+              <animate attributeName="r" values="30;50;30" dur="2.5s" repeatCount="indefinite"/>
+              <animate attributeName="opacity" values="0.2;0;0.2" dur="2.5s" repeatCount="indefinite"/>
+            </circle>
+            <circle cx="160" cy="180" r="10" fill="#C0392B" stroke="#FAF6EC" stroke-width="3"/>
+          </g>
+          <!-- N indicator -->
+          <g transform="translate(265,35)">
+            <circle r="16" fill="#FAF6EC" stroke="#9C8E76" stroke-width="1"/>
+            <path d="M0,-8 L-4,7 L0,4 L4,7 Z" fill="#C0392B"/>
+            <text x="0" y="-12" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="7" fill="#1A1614" font-weight="500">N</text>
+          </g>
+        </svg>
+      </div>
+      <div class="k-map-label">
+        <div class="name"><span class="dot"></span> IKIGAI</div>
+        <div class="addr">Hochstraße 31 · 52525 Heinsberg</div>
+        <a href="https://maps.google.com/?q=Hochstraße+31+Heinsberg" target="_blank">In Google Maps öffnen →</a>
+      </div>
+    </div>
+  </div>
+
+  <div class="k-form">
+    <div class="k-form-card">
+      <div class="section-label">Sonstige Anfrage</div>
+      <h2>Schreib uns.</h2>
+      <p>Allergie-Frage, verlorenes Portemonnaie, Feedback — alles willkommen.</p>
+
+      <div class="field-row">
+        <div class="field"><label>Name</label><input type="text" placeholder="Wie heißt du?"/></div>
+        <div class="field"><label>E-Mail</label><input type="email" placeholder="Deine Adresse"/></div>
+      </div>
+      <div class="field"><label>Betreff</label><input type="text" placeholder="Worum geht's?"/></div>
+      <div class="field"><label>Nachricht</label><textarea placeholder="Schreib uns..." rows="5"></textarea></div>
+      <button class="btn-submit">Nachricht senden →</button>
+    </div>
+  </div>
+</main>
+
+<script>renderFooter();</script>
+</body>
+</html>

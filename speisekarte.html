@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8"/>
+<title>IKIGAI · Speisekarte</title>
+<meta name="viewport" content="width=device-width,initial-scale=1"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300;9..144,400;9..144,500&family=Inter+Tight:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet"/>
+<link rel="stylesheet" href="shared/styles.css"/>
+<style>
+.menu-shell { background: var(--paper); min-height: 100vh; padding: 110px 0 100px; }
+.menu-head { text-align: center; margin-bottom: 60px; }
+.menu-head h1 {
+  font-family: 'Fraunces', serif; font-weight: 300;
+  font-size: clamp(58px, 9vw, 120px); line-height: .92;
+  margin: 14px 0 18px; letter-spacing: -0.025em;
+}
+.menu-head .sub { font-family: 'Fraunces', serif; font-style: italic; color: var(--ink-soft); font-size: 19px; max-width: 540px; margin: 0 auto; }
+
+.menu-layout {
+  display: grid; grid-template-columns: 240px 1fr; gap: 80px;
+  max-width: 1200px; margin: 0 auto; padding: 0 36px;
+}
+@media (max-width: 860px) { .menu-layout { grid-template-columns: 1fr; gap: 30px; padding: 0 22px; } }
+
+/* Sidebar tabs — minimal vertical list */
+#tabs {
+  position: sticky; top: 90px; align-self: start;
+  display: flex; flex-direction: column;
+  border-top: 1px solid var(--line);
+}
+#tabs button {
+  display: flex; justify-content: space-between; align-items: center;
+  background: transparent; border: none; cursor: pointer;
+  padding: 18px 0; text-align: left; color: var(--ink-soft);
+  font-family: 'Fraunces', serif; font-size: 19px; font-weight: 400;
+  border-bottom: 1px solid var(--line);
+  transition: all .25s var(--ease);
+}
+#tabs button:hover { color: var(--ink); padding-left: 6px; }
+#tabs button.active { color: var(--ink); }
+#tabs button.active::before {
+  content: ''; display: inline-block; width: 8px; height: 8px; border-radius: 50%;
+  background: var(--accent); margin-right: 12px;
+}
+#tabs button .count {
+  font-family: 'JetBrains Mono', monospace; font-size: 10px;
+  letter-spacing: 0.15em; color: var(--muted);
+}
+@media (max-width: 860px) {
+  #tabs { flex-direction: row; overflow-x: auto; border: none; padding-bottom: 8px; gap: 18px; position: static; }
+  #tabs button { white-space: nowrap; padding: 10px 0; border: none; font-size: 16px; }
+  #tabs button .count { display: none; }
+  #tabs button.active::before { display: none; }
+  #tabs button.active { border-bottom: 1.5px solid var(--accent); }
+}
+
+/* Menu panels */
+.menu-panel.hidden { display: none; }
+.dish-group { margin-bottom: 56px; }
+.dish-group:last-child { margin-bottom: 0; }
+.dish-group h3 {
+  font-family: 'Fraunces', serif; font-weight: 400;
+  font-size: 30px; margin-bottom: 6px;
+  display: flex; align-items: center; gap: 14px;
+}
+.dish-group h3::before {
+  content: ''; width: 10px; height: 10px; border-radius: 50%; background: var(--accent);
+  flex-shrink: 0;
+}
+.dish-group .sub {
+  font-family: 'Fraunces', serif; font-style: italic; color: var(--muted);
+  margin-bottom: 28px; padding-left: 24px; font-size: 15px;
+}
+.dish-row {
+  display: grid; grid-template-columns: 56px 1fr auto; gap: 18px;
+  padding: 16px 0; border-bottom: 1px solid var(--line-soft); align-items: baseline;
+}
+.dish-row:last-child { border-bottom: none; }
+.dish-num {
+  font-family: 'JetBrains Mono', monospace; font-size: 11px;
+  letter-spacing: 0.1em; color: var(--muted);
+}
+.dish-name { font-family: 'Fraunces', serif; font-size: 18px; font-weight: 400; }
+.dish-name .veg {
+  font-family: 'JetBrains Mono', monospace; font-size: 9px;
+  color: var(--matcha); letter-spacing: 0.18em; text-transform: uppercase;
+  margin-left: 8px; padding: 2px 6px; border: 1px solid var(--matcha);
+}
+.dish-name .desc {
+  display: block; font-family: 'Inter Tight', sans-serif;
+  font-size: 13px; color: var(--ink-soft); margin-top: 4px; font-weight: 400;
+}
+.dish-price {
+  font-family: 'Fraunces', serif; font-size: 18px;
+  color: var(--ink); font-variant-numeric: tabular-nums;
+}
+.allergen-box {
+  margin-top: 50px; padding: 24px 28px;
+  background: var(--cream); border-left: 2px solid var(--accent);
+  font-size: 11px; color: var(--ink-soft); line-height: 1.9;
+  font-family: 'JetBrains Mono', monospace; letter-spacing: 0.04em;
+}
+.allergen-box b { color: var(--ink); font-weight: 500; display: block; margin-bottom: 10px; letter-spacing: 0.15em; text-transform: uppercase; }
+</style>
+</head>
+<body>
+<script src="shared/nav.js"></script>
+<script src="menu-data.js"></script>
+<script>renderNav('menu');</script>
+
+<main class="menu-shell">
+  <div class="menu-head container">
+    <div class="section-label" style="display:inline-flex;">Speisekarte</div>
+    <h1>Die Karte.</h1>
+    <p class="sub">Vietnamesisch · Japanisch · Thai. Alles handgemacht. Preise inkl. MwSt.</p>
+  </div>
+
+  <div class="menu-layout">
+    <aside id="tabs"></aside>
+    <div id="panels"></div>
+  </div>
+</main>
+
+<script>renderFooter();</script>
+</body>
+</html>
